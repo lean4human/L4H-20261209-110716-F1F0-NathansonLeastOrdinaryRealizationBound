@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At h = 1 repeated addition returns the generating set. With one generator a the only sum is the integer h times a.",
+      "clause": "ordinary-sumset",
+      "conclusion": "The two cards count distinct resulting integers from the repeated sums and compare exactly the ordinary h-fold sumset sizes.",
+      "definitions": "The Mathlib Pointwise instance on Finset supplies natural repeated addition, whose successor step is the pointwise sum with another copy of the set.",
+      "dependencies": "The pinned Mathlib pointwise finset instance uses repeated addition of finsets, and Finset.card counts the elements of the resulting set.",
+      "hypotheses": "Both generating sets are finite sets of integers and the target assumes positive h and k. The target supplies cardinality k for each set.",
+      "nonvacuity": "A generating set of cardinality k is nonempty. Repeating any one of its elements h times gives a sum, so the resulting sizes are positive.",
+      "quantifiers": "For each positive h every sum uses h independent choices from the same generating set, and the comparison applies to the two finite integer sets A and B.",
+      "scope_and_credit": "The ordinary definition is in §1, p. 1 of the 2025 paper and §5, p. 4 of the 2026 survey. Distinct-summand versions are separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the interval is the singleton {0}, so only k = 1 can fit. Both zero and the endpoint are included in all intervals.",
+      "clause": "uniform-realization",
+      "conclusion": "Universal quantification over A is equivalent to quantification over t in R_Z(h,k) by taking t = |hA| and choosing a realizing A for each t.",
+      "definitions": "The realization predicate quantifies over all finite integer sets of cardinality k and restricts only the witness to the closed interval Finset.Icc.",
+      "dependencies": "The predicate uses Finset.Icc on integers, subset of finsets, and equality of their repeated sumset cardinalities.",
+      "hypotheses": "The outer proposition requires 0 < h and 0 < k. Positivity of k makes a negative integer endpoint infeasible, so natural endpoints suffice.",
+      "nonvacuity": "A = {0,…,k−1} supplies an input for every positive k, so every feasible endpoint really has to accommodate k distinct integers.",
+      "quantifiers": "The endpoint depends only on h,k. Each k-element input A can have its own k-element realizing set B inside the one chosen interval.",
+      "scope_and_credit": "The definition matches the paragraph before 2025 Problem 2 on p. 4 and the paragraph before 2026 Problem 6 on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If j + 1 < k the profile is empty. At j = k − 1 the interval is itself the sole k-element subset and gives a singleton profile.",
+      "clause": "finite-profiles",
+      "conclusion": "Membership in the computed profile is equivalent to having a realizing k-element integer set in the interval. The profile increases under enlargement of the endpoint.",
+      "definitions": "Finset.powersetCard k enumerates exactly the k-element subsets and image under the ordinary sumset cardinality retains each size once.",
+      "dependencies": "The construction uses finite integer intervals, fixed-cardinality powersets, finset image on natural numbers and the pointwise instance.",
+      "hypotheses": "The definition is total on naturals. The displayed finite branch uses h,k ≥ 2, which follows from positivity and excluding h = 1 or k = 1.",
+      "nonvacuity": "For j ≥ k − 1 the initial k-element interval supplies a sumset size. At U, Theorem 7 ensures that every globally attainable size belongs to the profile.",
+      "quantifiers": "The profile is computed for every natural endpoint j with h and k fixed. It ranges over every k-element subset of the closed integer interval.",
+      "scope_and_credit": "The finite profile is the frozen manuscript's bounded version of Nathanson's R_Z(h,k), defined in §1, p. 2 of the 2025 paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If m = U, all U indices in the filter pass and its cardinality is U. The index U itself is outside the range, as the sum requires.",
+      "clause": "indicator-count",
+      "conclusion": "For m the first complete profile endpoint, monotonicity and S_U being full imply that precisely the j < m are counted. The filter therefore has cardinality m.",
+      "definitions": "Finset.range U contains zero through U − 1. Its filter tests decidable inequality of finite profiles, and its cardinality adds one for each unequal pair.",
+      "dependencies": "The computation uses finite range, filter and cardinality. The correctness argument uses Theorem 7 for termination and nested intervals for monotonicity.",
+      "hypotheses": "In the second branch h,k ≥ 2, so the exponent k − 1 and the subtraction by one agree with the nonnegative integer quantities in the manuscript.",
+      "nonvacuity": "The published strict integer bound ensures that U itself is feasible, so the first complete profile exists among the endpoints from zero to U.",
+      "quantifiers": "For each fixed h,k ≥ 2 the summation tests every integer endpoint j from zero through U − 1 against the profile computed at U.",
+      "scope_and_credit": "Theorem 7 of the 2026 survey supplies the upper bound and credits Noah Kravitz and Nathanson. The displayed count is the frozen manuscript's deduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the branch returns zero and B = {0} works for every positive h. At h = k = 1 both descriptions give the same result.",
+      "clause": "boundary-formula",
+      "conclusion": "The set of the first k nonnegative integers realizes the constant size, and any feasible closed interval must have at least k elements.",
+      "definitions": "When h is one, hA equals A. When k is one, every repeated sumset has one element. The branch returns the natural value k − 1.",
+      "dependencies": "The boundary argument uses one-fold addition, repeated addition of a singleton, and the cardinality N + 1 of the closed integer interval.",
+      "hypotheses": "Both parameters remain positive in this branch, so k − 1 denotes the exact nonnegative difference and every input A is nonempty.",
+      "nonvacuity": "The interval [0,k−1] contains exactly k integers, so the constant sumset size in either case has an explicit realizing set.",
+      "quantifiers": "For every positive h,k the first branch applies whenever h is one, k is one, or both parameters are one.",
+      "scope_and_credit": "Theorem 1, identities (6) and (7), on p. 3 of the 2025 paper gives the degenerate ordinary ranges. Its Problem 2 includes positive parameters equal to one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoints greater than U are still covered by the minimality clause. The computed endpoint is at most U in the nontrivial branch, so these comparisons hold immediately.",
+      "clause": "attainment-and-minimality",
+      "conclusion": "The first conjunct supplies attainment. The lower inequality for all feasible N is equivalent to a missing attainable size at every smaller nonnegative endpoint.",
+      "definitions": "The first conjunct is the uniform realization predicate at the computed number. The second expresses minimality by the order of the same computed number against any feasible N.",
+      "dependencies": "Feasibility and minimality use the same realization predicate. Their written proof uses equality with the full range and the initial segment of incomplete profiles.",
+      "hypotheses": "An endpoint is feasible when every unrestricted k-element input size has a witness in its interval. This predicate is the sole premise for the comparison.",
+      "nonvacuity": "For positive k there are actual input sets. Theorem 7 ensures feasibility in the nontrivial branch and the first k nonnegative integers realize the trivial branch.",
+      "quantifiers": "For every positive h,k the first conjunct verifies the computed endpoint. The second compares it to every feasible natural endpoint N.",
+      "scope_and_credit": "The direction is an affirmative exact computation answering the second sentence of 2025 Problem 2 and 2026 Problem 6, with proof obligations expressed in the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c6ab0c982b41620475aecbc5e42b43262804c78f5fae25b6a5b1b19bed7aabd",
+  "repository": "lean4human/L4H-20261209-110716-F1F0-NathansonLeastOrdinaryRealizationBound",
+  "reviewer_operation": "site-review-DhXzV9gcZfJw3__L_cBj2AlP7FSbxzcB-H1lCgc1_Pk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:2411.02365v5, §1, pp. 1–2, hA permits repeated summands and R_Z(h,k) contains exactly the sizes attained by k-element integer sets for positive h,k. Section 2, Problem 2, p. 4, second sentence asks for the least endpoint with the preceding paragraph's realization property. Its counterpart in arXiv:2603.15556v4, §7, p. 6, is Problem 6, second sentence. For h,k ≥ 2, Theorem 7 there gives N(h,k) < 4(4h)^(k−1), so U = 4(4h)^(k−1) − 1 is feasible. Every finite interval profile is included in the unrestricted range and the profiles grow with their endpoints. Thus S_U equals the unrestricted range, and the incomplete profiles below U form the initial segment of length equal to the first feasible endpoint. This also proves that every smaller endpoint misses a size and works when the first complete profile is at U itself. At h = 1 or k = 1 the only size is k or one, respectively, and k distinct coordinates first fit at k − 1. The frozen fragments cover the positive domain, the ordinary sumset and realization property, the finite profile and count, the boundary formula, and feasibility and minimality.",
+  "source_digest": "f86465eb2813e506c4b566b96ed58b3409ff9dffde34251a9be064d19153db3d",
+  "target_id": "proposition"
+}

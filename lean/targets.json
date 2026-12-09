@@ -24,6 +24,30 @@
           "value": "公式由 $h,k$ 通过有限枚举计算精确端点。最优性条件表明，缩短区间会失去至少一个可由 $k$ 元整数集合实现的和集大小。"
         }
       },
+      "review": {
+        "boundary_cases": "For h = 1 all sizes equal k, and for k = 1 all sizes equal one. The branch k − 1 is feasible and least in both cases. The finite count also handles first completion at the search limit U.",
+        "correspondence": {
+          "conclusion": "The explicit natural endpoint is feasible and no greater than every feasible natural endpoint. For the nontrivial parameters it counts exactly the earlier endpoints with incomplete profiles.",
+          "correspondence": "Mathlib repeated pointwise addition computes the ordinary sumset. The interval finset, powersetCard and image compute the displayed finite profile. The filter cardinality computes the indicator sum and the two final clauses certify its exact value.",
+          "definitions": "Ordinary h-fold sumsets allow repeated elements in each sum and count distinct integer sums. The finite profiles enumerate distinct sumset sizes from k-element subsets of the closed integer interval.",
+          "hypotheses": "The original range and frozen target use positive h and k. Witness sets are finite subsets of the integers of cardinality k, and the general bound applies when both parameters are at least two.",
+          "reviewer": "site-review-DhXzV9gcZfJw3__L_cBj2AlP7FSbxzcB-H1lCgc1_Pk",
+          "scope": "This target takes the second sentence of each occurrence of the ordinary coordinate-bound question. The first sentences ask for a feasible bound, 2025 Problem 3 asks for restricted analogues, and 2026 Problem 7 seeks improved bounds.",
+          "source_statement": "Nathanson's arXiv:2411.02365v5, §2, Problem 2, p. 4, second sentence and preceding paragraph give the least endpoint question. The author restates it for h,k ≥ 2 in arXiv:2603.15556v4, §7, Problem 6, p. 6, and Theorem 7 on that page gives a strict upper bound."
+        },
+        "dependencies": "The frozen Lean definitions use Mathlib repeated pointwise addition, closed integer interval finsets, fixed-cardinality powersets and decidable finset equality. The written justification uses the strict compression bound and monotonicity of the interval profiles.",
+        "domains": "The parameters h,k and interval endpoints are natural numbers. The generating and realizing sets consist of integers, and cardinalities are natural numbers. A negative integer endpoint gives an empty interval.",
+        "evidence": {
+          "audit_sha256": "3f4b6b77e0129639adede0c9d59ee03613f89c0b0933cc18c8ff9c180362994a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c6ab0c982b41620475aecbc5e42b43262804c78f5fae25b6a5b1b19bed7aabd"
+        },
+        "nonvacuity": "For every positive k the closed interval from zero through k − 1 is a k-element integer set, so the universal quantifier has inputs. The published upper bound ensures a complete finite profile when h,k ≥ 2.",
+        "preparer": "site-publication-97f5919d36aed719fb3b16c81652f4e131503d1a",
+        "reviewer": "site-review-DhXzV9gcZfJw3__L_cBj2AlP7FSbxzcB-H1lCgc1_Pk",
+        "source_sha256": "f86465eb2813e506c4b566b96ed58b3409ff9dffde34251a9be064d19153db3d",
+        "target_digest": "484a9bf48c8761a037b832c3b1523ea4f2e37be33a2cb4a16d4ee1f9fca73dc1"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "97f5919d36aed719fb3b16c81652f4e131503d1a",
         "sha256": "f86465eb2813e506c4b566b96ed58b3409ff9dffde34251a9be064d19153db3d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "484a9bf48c8761a037b832c3b1523ea4f2e37be33a2cb4a16d4ee1f9fca73dc1"
     }
   }
