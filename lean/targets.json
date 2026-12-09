@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-110716-F1F0-NathansonLeastOrdinaryRealizationBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For each pair of positive integers $h,k$, compute the least integer $N(h,k)$ such that every ordinary $h$-fold sumset size attained by an integer set of size $k$ is attained by a set of size $k$ inside $[0,N(h,k)]$.\n\nFor $h,k\\ge 2$, set $U=4(4h)^{k-1}-1$ and, for each integer $j\\ge0$, compute the finite set\n$$\nS_j(h,k)=\\{|hB|\\mid B\\subseteq[0,j]\\cap\\mathbb Z,\\ |B|=k\\}.\n$$\nProve that the exact least endpoint is\n$$\nN(h,k)=\\sum_{j=0}^{U-1}\\mathbf{1}_{S_j(h,k)\\ne S_U(h,k)}.\n$$\nFor $h=1$ or $k=1$, prove $N(h,k)=k-1$. The computed endpoint must admit realizations of all attainable sizes, and every smaller endpoint must miss at least one of them.",
+          "title": "Nathanson’s least coordinate bound for ordinary h-fold sumsets",
+          "value": "The formula computes the exact endpoint from $h,k$ using finite enumeration. The optimality clause certifies that a shorter interval loses a size that is realized by a $k$-element set of integers."
+        },
+        "zh": {
+          "statement": "对每一对正整数 $h,k$，求最小整数 $N(h,k)$，使每一个由某个 $k$ 元整数集合实现的普通 $h$ 重和集大小，都能由区间 $[0,N(h,k)]$ 内的一个 $k$ 元整数集合实现。\n\n对 $h,k\\ge2$，取 $U=4(4h)^{k-1}-1$，并对每个整数 $j\\ge0$ 计算有限集合\n$$\nS_j(h,k)=\\{|hB|\\mid B\\subseteq[0,j]\\cap\\mathbb Z,\\ |B|=k\\}.\n$$\n证明最小端点的精确值为\n$$\nN(h,k)=\\sum_{j=0}^{U-1}\\mathbf{1}_{S_j(h,k)\\ne S_U(h,k)}.\n$$\n当 $h=1$ 或 $k=1$ 时，证明 $N(h,k)=k-1$。证明所得坐标界可以实现全部可达大小，并证明每个更小的端点都会漏掉至少一个可达大小。",
+          "title": "Nathanson 的普通 h 重和集最小坐标界",
+          "value": "公式由 $h,k$ 通过有限枚举计算精确端点。最优性条件表明，缩短区间会失去至少一个可由 $k$ 元整数集合实现的和集大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2411.02365v5, §2, Problem 2, p. 4, second sentence and the preceding paragraph. arXiv:2603.15556v4, §7, Problem 6, p. 6, second sentence and the preceding paragraph, and Theorem 7.",
+        "path": "README.md",
+        "prior_credit": "Nathanson posed the exact endpoint question. Theorem 7 of the later survey attributes the upper bound $N(h,k)<4(4h)^{k-1}$ to Noah Kravitz and Nathanson, citing Nathanson’s Compression and complexity for sumset sizes in additive number theory, J. Number Theory 281 (2026), 321–343. The displayed formula is a consequence of that bound. $S_U(h,k)$ is the full range, and $S_j(h,k)$ is nondecreasing in $j$, so the incomplete profiles occur at exactly the endpoints below the minimum.",
+        "revision": "97f5919d36aed719fb3b16c81652f4e131503d1a",
+        "sha256": "f86465eb2813e506c4b566b96ed58b3409ff9dffde34251a9be064d19153db3d"
+      },
+      "state": "preparing",
+      "target_digest": "484a9bf48c8761a037b832c3b1523ea4f2e37be33a2cb4a16d4ee1f9fca73dc1"
+    }
+  }
 }
