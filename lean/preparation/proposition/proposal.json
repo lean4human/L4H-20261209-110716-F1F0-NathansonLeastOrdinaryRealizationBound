@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $hA=\\{a_1+\\cdots+a_h\\mid a_1,\\ldots,a_h\\in A\\}$ allows repeated summands. Cardinality counts distinct sums.",
+      "id": "ordinary-sumset",
+      "lean_fragment": "(h • B).card = (h • A).card\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair of positive integers $h,k$, compute the least integer $N(h,k)$ such that every ordinary $h$-fold sumset size attained by an integer set of size $k$ is attained by a set of size $k$ inside $[0,N(h,k)]$.",
+      "id": "uniform-realization",
+      "lean_fragment": "def nathansonOrdinaryRealizationBound (h k N : ℕ) : Prop :=\n  ∀ A : Finset ℤ, A.card = k →\n    ∃ B : Finset ℤ, B.card = k ∧ B ⊆ Finset.Icc 0 (N : ℤ) ∧\n      (h • B).card = (h • A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $h,k\\ge 2$, set $U=4(4h)^{k-1}-1$ and, for each integer $j\\ge0$, compute the finite set\n$$\nS_j(h,k)=\\{|hB|\\mid B\\subseteq[0,j]\\cap\\mathbb Z,\\ |B|=k\\}.\n$$",
+      "id": "finite-profiles",
+      "lean_fragment": "def nathansonOrdinarySizeProfile (h k N : ℕ) : Finset ℕ :=\n  ((Finset.Icc (0 : ℤ) (N : ℤ)).powersetCard k).image fun A => (h • A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the exact least endpoint is\n$$\nN(h,k)=\\sum_{j=0}^{U-1}\\mathbf{1}_{S_j(h,k)\\ne S_U(h,k)}.\n$$",
+      "id": "indicator-count",
+      "lean_fragment": "    let U := 4 * (4 * h) ^ (k - 1) - 1\n    let fullProfile := nathansonOrdinarySizeProfile h k U\n    ((Finset.range U).filter fun j => nathansonOrdinarySizeProfile h k j ≠ fullProfile).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $h=1$ or $k=1$, prove $N(h,k)=k-1$.",
+      "id": "boundary-formula",
+      "lean_fragment": "  if h = 1 ∨ k = 1 then\n    k - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The computed endpoint must admit realizations of all attainable sizes, and every smaller endpoint must miss at least one of them.",
+      "id": "attainment-and-minimality",
+      "lean_fragment": "  ∀ h k : ℕ, 0 < h → 0 < k →\n    nathansonOrdinaryRealizationBound h k (nathansonLeastOrdinaryBoundFormula h k) ∧\n      ∀ N : ℕ, nathansonOrdinaryRealizationBound h k N →\n        nathansonLeastOrdinaryBoundFormula h k ≤ N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-97f5919d36aed719fb3b16c81652f4e131503d1a",
+  "reading": {
+    "en": {
+      "contribution": "The target computes the endpoint by counting incomplete finite profiles below the published bound and requires both realization at the result and a lower bound on every feasible endpoint.",
+      "credit": "Melvyn B. Nathanson posed the least endpoint problem. His 2026 survey credits Noah Kravitz and Nathanson for the general bound stated in Theorem 7 and cites Nathanson's Compression and complexity for sumset sizes in additive number theory. The frozen counting formula follows by monotonicity.",
+      "motivation": "A uniform coordinate bound turns the range of ordinary sumset sizes into a finite search. Nathanson's second question asks for the first interval whose sizes exhaust that range.",
+      "statement": "For each pair of positive integers $h,k$, compute the least integer $N(h,k)$ such that every ordinary $h$-fold sumset size attained by an integer set of size $k$ is attained by a set of size $k$ inside $[0,N(h,k)]$.\n\nFor $h,k\\ge 2$, set $U=4(4h)^{k-1}-1$ and, for each integer $j\\ge0$, compute the finite set\n$$\nS_j(h,k)=\\{|hB|\\mid B\\subseteq[0,j]\\cap\\mathbb Z,\\ |B|=k\\}.\n$$\nProve that the exact least endpoint is\n$$\nN(h,k)=\\sum_{j=0}^{U-1}\\mathbf{1}_{S_j(h,k)\\ne S_U(h,k)}.\n$$\nFor $h=1$ or $k=1$, prove $N(h,k)=k-1$. The computed endpoint must admit realizations of all attainable sizes, and every smaller endpoint must miss at least one of them.",
+      "title": "Nathanson’s least coordinate bound for ordinary h-fold sumsets"
+    },
+    "zh": {
+      "contribution": "Lean 目标统计文献上界以下尚未覆盖全部大小的端点，并要求所得端点可行且不大于任何可行端点。",
+      "credit": "最小端点问题由 Melvyn B. Nathanson 提出。他在 2026 年综述中将定理 7 的通用上界归功于 Noah Kravitz 与 Nathanson，并引用 Nathanson 的 Compression and complexity for sumset sizes in additive number theory 一文。冻结题面的计数公式由大小集合的单调性推出。",
+      "motivation": "统一坐标上界使普通和集的可达大小能够通过有限搜索求出。Nathanson 的第二问要求找出第一个覆盖全部可达大小的区间。",
+      "statement": "对每一对正整数 $h,k$，求最小整数 $N(h,k)$，使每一个由某个 $k$ 元整数集合实现的普通 $h$ 重和集大小，都能由区间 $[0,N(h,k)]$ 内的一个 $k$ 元整数集合实现。\n\n对 $h,k\\ge2$，取 $U=4(4h)^{k-1}-1$，并对每个整数 $j\\ge0$ 计算有限集合\n$$\nS_j(h,k)=\\{|hB|\\mid B\\subseteq[0,j]\\cap\\mathbb Z,\\ |B|=k\\}.\n$$\n证明最小端点的精确值为\n$$\nN(h,k)=\\sum_{j=0}^{U-1}\\mathbf{1}_{S_j(h,k)\\ne S_U(h,k)}.\n$$\n当 $h=1$ 或 $k=1$ 时，证明 $N(h,k)=k-1$。证明所得坐标界可以实现全部可达大小，并证明每个更小的端点都会漏掉至少一个可达大小。",
+      "title": "Nathanson 的普通 h 重和集最小坐标界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-110716-F1F0-NathansonLeastOrdinaryRealizationBound",
+  "review_scope": {
+    "boundary_cases": "For h = 1 all sizes equal k, and for k = 1 all sizes equal one. The branch k − 1 is feasible and least in both cases. The finite count also handles first completion at the search limit U.",
+    "correspondence": {
+      "conclusion": "The explicit natural endpoint is feasible and no greater than every feasible natural endpoint. For the nontrivial parameters it counts exactly the earlier endpoints with incomplete profiles.",
+      "correspondence": "Mathlib repeated pointwise addition computes the ordinary sumset. The interval finset, powersetCard and image compute the displayed finite profile. The filter cardinality computes the indicator sum and the two final clauses certify its exact value.",
+      "definitions": "Ordinary h-fold sumsets allow repeated elements in each sum and count distinct integer sums. The finite profiles enumerate distinct sumset sizes from k-element subsets of the closed integer interval.",
+      "hypotheses": "The original range and frozen target use positive h and k. Witness sets are finite subsets of the integers of cardinality k, and the general bound applies when both parameters are at least two.",
+      "reviewer": "site-review-DhXzV9gcZfJw3__L_cBj2AlP7FSbxzcB-H1lCgc1_Pk",
+      "scope": "This target takes the second sentence of each occurrence of the ordinary coordinate-bound question. The first sentences ask for a feasible bound, 2025 Problem 3 asks for restricted analogues, and 2026 Problem 7 seeks improved bounds.",
+      "source_statement": "Nathanson's arXiv:2411.02365v5, §2, Problem 2, p. 4, second sentence and preceding paragraph give the least endpoint question. The author restates it for h,k ≥ 2 in arXiv:2603.15556v4, §7, Problem 6, p. 6, and Theorem 7 on that page gives a strict upper bound."
+    },
+    "dependencies": "The frozen Lean definitions use Mathlib repeated pointwise addition, closed integer interval finsets, fixed-cardinality powersets and decidable finset equality. The written justification uses the strict compression bound and monotonicity of the interval profiles.",
+    "domains": "The parameters h,k and interval endpoints are natural numbers. The generating and realizing sets consist of integers, and cardinalities are natural numbers. A negative integer endpoint gives an empty interval.",
+    "nonvacuity": "For every positive k the closed interval from zero through k − 1 is a k-element integer set, so the universal quantifier has inputs. The published upper bound ensures a complete finite profile when h,k ≥ 2.",
+    "preparer": "site-publication-97f5919d36aed719fb3b16c81652f4e131503d1a",
+    "reviewer": "site-review-DhXzV9gcZfJw3__L_cBj2AlP7FSbxzcB-H1lCgc1_Pk",
+    "source_sha256": "f86465eb2813e506c4b566b96ed58b3409ff9dffde34251a9be064d19153db3d",
+    "target_digest": "484a9bf48c8761a037b832c3b1523ea4f2e37be33a2cb4a16d4ee1f9fca73dc1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2411.02365v5, §2, Problem 2, p. 4, second sentence and the preceding paragraph. arXiv:2603.15556v4, §7, Problem 6, p. 6, second sentence and the preceding paragraph, and Theorem 7.",
+    "path": "README.md",
+    "prior_credit": "Nathanson posed the exact endpoint question. Theorem 7 of the later survey attributes the upper bound $N(h,k)<4(4h)^{k-1}$ to Noah Kravitz and Nathanson, citing Nathanson’s Compression and complexity for sumset sizes in additive number theory, J. Number Theory 281 (2026), 321–343. The displayed formula is a consequence of that bound. $S_U(h,k)$ is the full range, and $S_j(h,k)$ is nondecreasing in $j$, so the incomplete profiles occur at exactly the endpoints below the minimum.",
+    "revision": "97f5919d36aed719fb3b16c81652f4e131503d1a",
+    "sha256": "f86465eb2813e506c4b566b96ed58b3409ff9dffde34251a9be064d19153db3d"
+  },
+  "source_digest": "f86465eb2813e506c4b566b96ed58b3409ff9dffde34251a9be064d19153db3d",
+  "sources": {
+    "README.md": {
+      "sha256": "f86465eb2813e506c4b566b96ed58b3409ff9dffde34251a9be064d19153db3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Int.Interval\n\nopen scoped Pointwise\n\n/-- Ordinary sumset sizes of k-element subsets of the closed interval [0, N]. -/\ndef nathansonOrdinarySizeProfile (h k N : ℕ) : Finset ℕ :=\n  ((Finset.Icc (0 : ℤ) (N : ℤ)).powersetCard k).image fun A => (h • A).card\n\n/-- Count the endpoints below the published search limit whose profiles are incomplete. -/\ndef nathansonLeastOrdinaryBoundFormula (h k : ℕ) : ℕ :=\n  if h = 1 ∨ k = 1 then\n    k - 1\n  else\n    let U := 4 * (4 * h) ^ (k - 1) - 1\n    let fullProfile := nathansonOrdinarySizeProfile h k U\n    ((Finset.range U).filter fun j => nathansonOrdinarySizeProfile h k j ≠ fullProfile).card\n\n/-- Every ordinary `h`-fold sumset size of a `k`-element integer set is\nrealized by some `k`-element set in the closed interval `[0, N]`. -/\ndef nathansonOrdinaryRealizationBound (h k N : ℕ) : Prop :=\n  ∀ A : Finset ℤ, A.card = k →\n    ∃ B : Finset ℤ, B.card = k ∧ B ⊆ Finset.Icc 0 (N : ℤ) ∧\n      (h • B).card = (h • A).card\n\n/-- The explicit formula gives the exact minimum in Nathanson's Problem 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ h k : ℕ, 0 < h → 0 < k →\n    nathansonOrdinaryRealizationBound h k (nathansonLeastOrdinaryBoundFormula h k) ∧\n      ∀ N : ℕ, nathansonOrdinaryRealizationBound h k N →\n        nathansonLeastOrdinaryBoundFormula h k ≤ N\n",
+    "state": "preparing",
+    "target_digest": "484a9bf48c8761a037b832c3b1523ea4f2e37be33a2cb4a16d4ee1f9fca73dc1"
+  },
+  "target_id": "proposition"
+}
